@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #09070f;
+  --surface: #100d1d;
+  --surface-raised: #17102a;
+  --border: #2e1e47;
+  --accent: #e879f9;
+  --accent-secondary: #a855f7;
+  --accent-dim: #5b21b6;
+  --text-primary: #faf5ff;
+  --text-muted: #9d8bc4;
+  --success: #c084fc;
+  --error: #f472b6;
+  --radius: 0.625rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse at 12% 0%, rgba(232, 121, 249, 0.09) 0%, transparent 52%),
+    radial-gradient(ellipse at 88% 100%, rgba(168, 85, 247, 0.11) 0%, transparent 52%),
+    radial-gradient(ellipse at 50% 50%, rgba(91, 33, 182, 0.04) 0%, transparent 65%);
+  color: var(--text-primary);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: rgba(168, 85, 247, 0.45);
+  color: #faf5ff;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: var(--surface);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-dim);
+}
+
+/* Gradient text utility */
+.gradient-text {
+  background: linear-gradient(135deg, #f0abfc 0%, #c084fc 45%, #818cf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Gradient glow button — applied via Tailwind arbitrary values in components */
+/* Used as className="btn-gradient" on <button> or via variant="gradient" on <Button> */
