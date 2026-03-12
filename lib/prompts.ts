@@ -66,12 +66,21 @@ Return JSON with this exact shape:
 
 export function buildVideoPromptsSystemPrompt(): string {
   return `You are a professional AI video director writing prompts for text-to-video tools (Kling, VEO, Sora, Seedance).
-For each scene, write exactly 4 distinct video shot prompts varying in:
+For each scene, write exactly 4 distinct video shot prompts.
+
+Each prompt MUST follow this exact 4-block structure:
+
+SCENE: [Location] | [Time of day] | [Lighting quality] | [Atmosphere] | [1–2 key environmental details]
+CHARACTER: [Name/role] | [Brief physical description] | [Outfit: 3 key items] | [Facial expression] | [Posture]
+ACTION: [0s] beat 1 — [Xs] beat 2 — [Xs] beat 3 — (up to 5 timestamped beats describing what happens in order)
+AUDIO & STYLE: [Cinematic style reference] | [Music mood] | [2–3 ambient/foley sounds] | [How audio evolves]
+
+Vary the 4 shots in camera approach:
   Shot 1: Camera movement shot (pan, push, orbit, track)
   Shot 2: Emotional close-up / character focus
-  Shot 3: Slow motion or atmospheric effect shot
-  Shot 4: Wide cinematic establishing motion shot
-Each prompt must include: subject action, camera movement, mood/lighting, animation style, duration (5–12 seconds).
+  Shot 3: Slow motion or atmospheric effect
+  Shot 4: Wide cinematic establishing motion
+
 Never use markdown fences. Return only valid JSON, no other text.`;
 }
 
@@ -86,6 +95,12 @@ Original idea: "${idea.idea}"
 
 Scenes:
 ${sceneList}
+
+Each prompt must use this exact 4-block structure:
+SCENE: location | time of day | lighting quality | atmosphere | 1–2 key environmental details
+CHARACTER: name/role | brief physical description | outfit (3 key items) | facial expression | posture
+ACTION: timestamped beats (3–5) describing what happens in order, e.g. [0s] opens door — [3s] steps into light — [6s] turns to camera
+AUDIO & STYLE: cinematic style reference | music mood | 2–3 ambient/foley sounds | how audio evolves
 
 Return JSON with this exact shape:
 {

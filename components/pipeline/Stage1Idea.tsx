@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Sparkles } from "lucide-react";
+import { ArrowRight, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { VideoIdea } from "@/lib/validators";
 
@@ -41,8 +41,8 @@ export function Stage1Idea({ onSubmit }: Stage1IdeaProps) {
     >
       <form onSubmit={handleSubmit} className="space-y-6">
         <div className="space-y-2">
-          <label className="text-sm font-semibold text-text-muted" htmlFor="idea">
-            Describe your video idea
+          <label className="text-[10px] font-black uppercase tracking-[0.2em] text-[#525870]" htmlFor="idea">
+            Your Video Idea
           </label>
           <textarea
             id="idea"
@@ -50,26 +50,28 @@ export function Stage1Idea({ onSubmit }: Stage1IdeaProps) {
             onChange={(e) => setIdea(e.target.value)}
             placeholder="A cute cat running from a house to a field, meeting friends and playing together in Pixar style…"
             rows={4}
-            className="w-full resize-none rounded-lg border border-border bg-surface-raised px-4 py-3 text-sm text-text-primary placeholder:text-text-muted/40 focus:border-[#e879f9]/60 focus:outline-none focus:ring-1 focus:ring-[#e879f9]/40 transition-colors"
+            className="w-full resize-none border border-[#1c1c2e] bg-[#08080f] px-4 py-3 text-sm text-white placeholder:text-[#2a2a3e] focus:border-[#f72585]/60 focus:outline-none focus:ring-1 focus:ring-[#f72585]/20 transition-all"
+            style={{ borderRadius: 0 }}
           />
-          <p className="text-xs text-text-muted">
-            {idea.length} chars{idea.length < 10 && idea.length > 0 ? " — minimum 10" : ""}
+          <p className="text-xs text-[#3a3a5c]">
+            {idea.length} chars{idea.length < 10 && idea.length > 0 ? " — need 10+" : ""}
           </p>
         </div>
 
         <div className="space-y-2">
-          <label className="text-sm font-semibold text-text-muted">Visual style</label>
+          <label className="text-[10px] font-black uppercase tracking-[0.2em] text-[#525870]">Visual Style</label>
           <div className="flex flex-wrap gap-2">
             {STYLES.map((s) => (
               <button
                 key={s}
                 type="button"
                 onClick={() => { setStyle(s); setIsCustom(false); }}
-                className={`rounded-full border px-4 py-1.5 text-sm font-semibold transition-all ${
+                className={`border px-4 py-1.5 text-xs font-bold uppercase tracking-wider transition-all ${
                   style === s && !isCustom
-                    ? "border-[#e879f9]/60 bg-gradient-to-br from-[#e879f9]/20 to-[#a855f7]/20 text-[#f0abfc] shadow-[0_0_12px_rgba(232,121,249,0.2)]"
-                    : "border-border bg-surface-raised text-text-muted hover:border-[#e879f9]/30 hover:text-text-primary"
+                    ? "border-[#f72585] bg-[#f72585]/10 text-[#f72585] shadow-[0_0_12px_rgba(247,37,133,0.25)]"
+                    : "border-[#1c1c2e] bg-[#08080f] text-[#525870] hover:border-[#f72585]/40 hover:text-white"
                 }`}
+                style={{ borderRadius: 0 }}
               >
                 {s.split(" ")[0]}
               </button>
@@ -77,11 +79,12 @@ export function Stage1Idea({ onSubmit }: Stage1IdeaProps) {
             <button
               type="button"
               onClick={() => setIsCustom(true)}
-              className={`rounded-full border px-4 py-1.5 text-sm font-semibold transition-all ${
+              className={`border px-4 py-1.5 text-xs font-bold uppercase tracking-wider transition-all ${
                 isCustom
-                  ? "border-[#e879f9]/60 bg-gradient-to-br from-[#e879f9]/20 to-[#a855f7]/20 text-[#f0abfc] shadow-[0_0_12px_rgba(232,121,249,0.2)]"
-                  : "border-border bg-surface-raised text-text-muted hover:border-[#e879f9]/30 hover:text-text-primary"
+                  ? "border-[#4cc9f0] bg-[#4cc9f0]/10 text-[#4cc9f0] shadow-[0_0_12px_rgba(76,201,240,0.25)]"
+                  : "border-[#1c1c2e] bg-[#08080f] text-[#525870] hover:border-[#4cc9f0]/40 hover:text-white"
               }`}
+              style={{ borderRadius: 0 }}
             >
               Custom
             </button>
@@ -92,20 +95,27 @@ export function Stage1Idea({ onSubmit }: Stage1IdeaProps) {
               value={customStyle}
               onChange={(e) => setCustomStyle(e.target.value)}
               placeholder="e.g. Dark fantasy, retro 80s neon…"
-              className="w-full rounded-lg border border-border bg-surface-raised px-4 py-2 text-sm text-text-primary placeholder:text-text-muted/40 focus:border-[#e879f9]/60 focus:outline-none focus:ring-1 focus:ring-[#e879f9]/40"
+              className="w-full border border-[#1c1c2e] bg-[#08080f] px-4 py-2 text-sm text-white placeholder:text-[#2a2a3e] focus:border-[#4cc9f0]/60 focus:outline-none focus:ring-1 focus:ring-[#4cc9f0]/20"
+              style={{ borderRadius: 0 }}
             />
           )}
         </div>
 
-        <Button
+        <button
           type="submit"
-          variant="gradient"
           disabled={!isValid}
-          className="w-full"
+          className="group relative w-full overflow-hidden border border-[#f72585] bg-[#f72585] py-3.5 text-sm font-black uppercase tracking-[0.15em] text-white transition-all hover:bg-transparent hover:text-[#f72585] disabled:cursor-not-allowed disabled:border-[#1c1c2e] disabled:bg-[#1c1c2e] disabled:text-[#2a2a3e] disabled:shadow-none"
+          style={{
+            borderRadius: 0,
+            boxShadow: isValid ? "0 0 24px rgba(247,37,133,0.4), inset 0 0 24px rgba(247,37,133,0.05)" : undefined,
+          }}
         >
-          <Sparkles className="mr-2 h-4 w-4" />
-          Build Scenes
-        </Button>
+          <span className="flex items-center justify-center gap-2">
+            <Zap className="h-4 w-4" />
+            Build Scenes
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+          </span>
+        </button>
       </form>
     </motion.div>
   );

@@ -24,37 +24,38 @@ export function StageIndicator({ current }: { current: Stage }) {
                 {isActive && (
                   <motion.div
                     layoutId="active-ring"
-                    className="absolute inset-0 rounded-full bg-gradient-to-br from-[#e879f9] to-[#a855f7] shadow-[0_0_14px_rgba(232,121,249,0.45)]"
+                    className="absolute inset-0 bg-[#f72585]"
+                    style={{ boxShadow: "0 0 16px rgba(247,37,133,0.7), 0 0 32px rgba(247,37,133,0.3)" }}
                     transition={{ type: "spring", stiffness: 300, damping: 30 }}
                   />
                 )}
                 {isComplete && (
-                  <div className="absolute inset-0 rounded-full border border-[#a855f7]/40 bg-[#a855f7]/10" />
+                  <div className="absolute inset-0 border border-[#f72585]/40 bg-[#f72585]/10" />
                 )}
                 <span className={cn(
-                  "relative z-10 text-sm font-bold transition-colors",
+                  "relative z-10 text-sm font-black transition-colors",
                   isActive && "text-white",
-                  isComplete && "text-success",
-                  !isActive && !isComplete && "text-text-muted/50"
+                  isComplete && "text-[#4cc9f0]",
+                  !isActive && !isComplete && "text-[#2a2a3e]"
                 )}>
                   {isComplete ? "✓" : stage.id}
                 </span>
               </div>
               <span className={cn(
-                "text-xs font-semibold tracking-wide transition-colors",
-                isActive && "text-[#e879f9]",
-                isComplete && "text-text-muted/70",
-                !isActive && !isComplete && "text-text-muted/35"
+                "text-[10px] font-bold uppercase tracking-widest transition-colors",
+                isActive && "text-[#f72585]",
+                isComplete && "text-[#4cc9f0]/60",
+                !isActive && !isComplete && "text-[#2a2a3e]"
               )}>
                 {stage.label}
               </span>
             </div>
             {i < STAGES.length - 1 && (
               <div className={cn(
-                "mb-5 h-px w-12 transition-colors",
+                "mb-5 h-px w-12 transition-all",
                 current > stage.id
-                  ? "bg-gradient-to-r from-[#a855f7]/50 to-[#a855f7]/20"
-                  : "bg-border"
+                  ? "bg-[#f72585]/50 shadow-[0_0_4px_rgba(247,37,133,0.4)]"
+                  : "bg-[#1c1c2e]"
               )} />
             )}
           </div>

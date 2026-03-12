@@ -15,12 +15,12 @@ interface Stage3PromptsProps {
 
 const container = {
   hidden: {},
-  visible: { transition: { staggerChildren: 0.1 } },
+  visible: { transition: { staggerChildren: 0.08 } },
 };
 
 const cardAnim = {
   hidden: { opacity: 0, y: 14 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.28, ease: "easeOut" } },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.25, ease: "easeOut" } },
 };
 
 export function Stage3Prompts({ scenes, onAdvance, onBack }: Stage3PromptsProps) {
@@ -32,27 +32,30 @@ export function Stage3Prompts({ scenes, onAdvance, onBack }: Stage3PromptsProps)
       transition={{ type: "spring", stiffness: 280, damping: 26 }}
       className="space-y-6"
     >
-      <div className="flex items-center gap-2">
-        <ImageIcon className="h-4 w-4 text-[#e879f9]" />
-        <p className="text-sm text-text-muted">
-          4 Midjourney image prompts per scene — click any to copy.
+      <div className="flex items-center gap-3">
+        <ImageIcon className="h-3.5 w-3.5 text-[#f72585]" />
+        <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#525870]">
+          4 Midjourney prompts per scene — click any to copy
         </p>
       </div>
 
-      <motion.div className="space-y-6" variants={container} initial="hidden" animate="visible">
+      <motion.div className="space-y-4" variants={container} initial="hidden" animate="visible">
         {scenes.map((scene) => (
           <motion.div
             key={scene.index}
             variants={cardAnim}
-            className="rounded-lg border border-border bg-surface overflow-hidden transition-all hover:border-[#2e1e47] hover:shadow-[0_2px_24px_rgba(168,85,247,0.08)]"
+            style={{ borderRadius: 0 }}
+            className="overflow-hidden border border-[#1c1c2e] bg-[#08080f] transition-all hover:border-[#f72585]/25"
           >
-            <div className="flex items-center gap-2 border-b border-border bg-surface-raised px-5 py-3">
-              <Clapperboard className="h-4 w-4 text-[#e879f9]" />
-              <span className="font-mono text-xs text-text-muted/70">{formatSceneIndex(scene.index)}</span>
-              <span className="text-sm font-bold text-text-primary">{scene.title}</span>
+            <div className="flex items-center gap-3 border-b border-[#1c1c2e] bg-[#0d0d18] px-5 py-3">
+              <Clapperboard className="h-3.5 w-3.5 text-[#f72585]" />
+              <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#f72585]/50">
+                {formatSceneIndex(scene.index)}
+              </span>
+              <span className="text-sm font-black uppercase tracking-wide text-white">{scene.title}</span>
             </div>
 
-            <div className="grid grid-cols-1 gap-3 p-5 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-2 p-4 md:grid-cols-2">
               {scene.imagePrompts.map((prompt, i) => (
                 <PromptCard
                   key={i}
@@ -65,9 +68,9 @@ export function Stage3Prompts({ scenes, onAdvance, onBack }: Stage3PromptsProps)
             </div>
 
             {scene.voiceover && (
-              <div className="border-t border-border bg-surface-raised px-5 py-3">
-                <p className="text-xs text-text-muted">
-                  <span className="font-semibold text-[#e879f9]/60">Voiceover: </span>
+              <div className="border-t border-[#1c1c2e] bg-[#0d0d18] px-5 py-3">
+                <p className="text-xs text-[#525870]">
+                  <span className="font-bold uppercase tracking-wider text-[#f72585]/50">VO: </span>
                   <span className="italic">{scene.voiceover}</span>
                 </p>
               </div>
@@ -77,14 +80,22 @@ export function Stage3Prompts({ scenes, onAdvance, onBack }: Stage3PromptsProps)
       </motion.div>
 
       <div className="flex gap-3">
-        <Button variant="outline" onClick={onBack} className="flex-1">
-          <ArrowLeft className="mr-2 h-4 w-4" />
+        <button
+          onClick={onBack}
+          style={{ borderRadius: 0 }}
+          className="flex-1 flex items-center justify-center gap-2 border border-[#1c1c2e] bg-transparent py-3 text-xs font-bold uppercase tracking-widest text-[#525870] transition-all hover:border-[#4cc9f0]/30 hover:text-[#4cc9f0]"
+        >
+          <ArrowLeft className="h-4 w-4" />
           Edit Scenes
-        </Button>
-        <Button variant="gradient" onClick={onAdvance} className="flex-1">
-          <ArrowRight className="mr-2 h-4 w-4" />
+        </button>
+        <button
+          onClick={onAdvance}
+          style={{ borderRadius: 0, boxShadow: "0 0 24px rgba(247,37,133,0.4)" }}
+          className="flex-1 flex items-center justify-center gap-2 border border-[#f72585] bg-[#f72585] py-3 text-xs font-black uppercase tracking-widest text-white transition-all hover:bg-transparent hover:text-[#f72585]"
+        >
           Video Prompts
-        </Button>
+          <ArrowRight className="h-4 w-4" />
+        </button>
       </div>
     </motion.div>
   );

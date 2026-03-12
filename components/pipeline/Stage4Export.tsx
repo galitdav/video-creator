@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import { Video, ArrowLeft, RotateCcw, Clapperboard, Copy, Check, Download } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { PromptCard } from "@/components/shared/PromptCard";
 import { useClipboard } from "@/hooks/useClipboard";
 import type { VideoProject } from "@/lib/validators";
@@ -16,12 +15,12 @@ interface Stage4ExportProps {
 
 const container = {
   hidden: {},
-  visible: { transition: { staggerChildren: 0.1 } },
+  visible: { transition: { staggerChildren: 0.08 } },
 };
 
 const cardAnim = {
   hidden: { opacity: 0, y: 14 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.28, ease: "easeOut" } },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.25, ease: "easeOut" } },
 };
 
 function buildText(project: VideoProject, type: "image" | "video"): string {
@@ -58,29 +57,30 @@ export function Stage4Export({ project, onBack, onReset }: Stage4ExportProps) {
       transition={{ type: "spring", stiffness: 280, damping: 26 }}
       className="space-y-6"
     >
-      {/* Header */}
-      <div className="flex items-center gap-2">
-        <Video className="h-4 w-4 text-[#e879f9]" />
-        <p className="text-sm text-text-muted">
-          4 video shot prompts per scene — for Kling, VEO, Sora, or Seedance.
+      <div className="flex items-center gap-3">
+        <Video className="h-3.5 w-3.5 text-[#4cc9f0]" />
+        <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#525870]">
+          4 video shots per scene — Kling, VEO, Sora, Seedance
         </p>
       </div>
 
-      {/* Video prompt cards per scene */}
-      <motion.div className="space-y-6" variants={container} initial="hidden" animate="visible">
+      <motion.div className="space-y-4" variants={container} initial="hidden" animate="visible">
         {project.scenes.map((scene) => (
           <motion.div
             key={scene.index}
             variants={cardAnim}
-            className="rounded-lg border border-border bg-surface overflow-hidden transition-all hover:border-[#2e1e47] hover:shadow-[0_2px_24px_rgba(168,85,247,0.08)]"
+            style={{ borderRadius: 0 }}
+            className="overflow-hidden border border-[#1c1c2e] bg-[#08080f] transition-all hover:border-[#4cc9f0]/20"
           >
-            <div className="flex items-center gap-2 border-b border-border bg-surface-raised px-5 py-3">
-              <Clapperboard className="h-4 w-4 text-[#e879f9]" />
-              <span className="font-mono text-xs text-text-muted/70">{formatSceneIndex(scene.index)}</span>
-              <span className="text-sm font-bold text-text-primary">{scene.title}</span>
+            <div className="flex items-center gap-3 border-b border-[#1c1c2e] bg-[#0d0d18] px-5 py-3">
+              <Clapperboard className="h-3.5 w-3.5 text-[#4cc9f0]" />
+              <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#4cc9f0]/50">
+                {formatSceneIndex(scene.index)}
+              </span>
+              <span className="text-sm font-black uppercase tracking-wide text-white">{scene.title}</span>
             </div>
 
-            <div className="grid grid-cols-1 gap-3 p-5 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-2 p-4 md:grid-cols-2">
               {scene.videoPrompts.map((prompt, i) => (
                 <PromptCard
                   key={i}
@@ -93,9 +93,9 @@ export function Stage4Export({ project, onBack, onReset }: Stage4ExportProps) {
             </div>
 
             {scene.voiceover && (
-              <div className="border-t border-border bg-surface-raised px-5 py-3">
-                <p className="text-xs text-text-muted">
-                  <span className="font-semibold text-[#e879f9]/60">Voiceover: </span>
+              <div className="border-t border-[#1c1c2e] bg-[#0d0d18] px-5 py-3">
+                <p className="text-xs text-[#525870]">
+                  <span className="font-bold uppercase tracking-wider text-[#4cc9f0]/50">VO: </span>
                   <span className="italic">{scene.voiceover}</span>
                 </p>
               </div>
@@ -105,50 +105,59 @@ export function Stage4Export({ project, onBack, onReset }: Stage4ExportProps) {
       </motion.div>
 
       {/* Export strip */}
-      <div className="rounded-lg border border-[#2e1e47] bg-surface p-4 space-y-3">
-        <p className="text-xs font-bold uppercase tracking-widest text-text-muted/70">Export</p>
+      <div
+        style={{ borderRadius: 0 }}
+        className="border border-[#f72585]/20 bg-[#08080f] p-4 space-y-3"
+      >
+        <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#f72585]/60">Export</p>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-          <button
-            onClick={() => copy(imageText, "img-all")}
-            className="flex items-center justify-center gap-1.5 rounded-md border border-border bg-surface-raised px-3 py-2 text-xs font-semibold text-text-muted hover:border-[#e879f9]/40 hover:text-[#e879f9] transition-all"
-          >
-            {copiedKey === "img-all" ? <><Check className="h-3 w-3 text-success" /> Copied</> : <><Copy className="h-3 w-3" /> Copy Images</>}
-          </button>
-          <button
-            onClick={() => copy(videoText, "vid-all")}
-            className="flex items-center justify-center gap-1.5 rounded-md border border-border bg-surface-raised px-3 py-2 text-xs font-semibold text-text-muted hover:border-[#e879f9]/40 hover:text-[#e879f9] transition-all"
-          >
-            {copiedKey === "vid-all" ? <><Check className="h-3 w-3 text-success" /> Copied</> : <><Copy className="h-3 w-3" /> Copy Video</>}
-          </button>
-          <button
-            onClick={() => downloadFile(imageText, "image-prompts.txt")}
-            className="flex items-center justify-center gap-1.5 rounded-md border border-border bg-surface-raised px-3 py-2 text-xs font-semibold text-text-muted hover:border-[#e879f9]/40 hover:text-[#e879f9] transition-all"
-          >
-            <Download className="h-3 w-3" /> Images .txt
-          </button>
-          <button
-            onClick={() => downloadFile(videoText, "video-prompts.txt")}
-            className="flex items-center justify-center gap-1.5 rounded-md border border-border bg-surface-raised px-3 py-2 text-xs font-semibold text-text-muted hover:border-[#e879f9]/40 hover:text-[#e879f9] transition-all"
-          >
-            <Download className="h-3 w-3" /> Video .txt
-          </button>
+          {[
+            { label: "Copy Images", key: "img-all", text: imageText, icon: <Copy className="h-3 w-3" /> },
+            { label: "Copy Video", key: "vid-all", text: videoText, icon: <Copy className="h-3 w-3" /> },
+          ].map(({ label, key, text, icon }) => (
+            <button
+              key={key}
+              onClick={() => copy(text, key)}
+              style={{ borderRadius: 0 }}
+              className="flex items-center justify-center gap-1.5 border border-[#f72585]/25 bg-[#f72585]/5 px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-[#f72585]/70 hover:border-[#f72585] hover:bg-[#f72585]/10 hover:text-[#f72585] hover:shadow-[0_0_12px_rgba(247,37,133,0.2)] transition-all"
+            >
+              {copiedKey === key ? <><Check className="h-3 w-3 text-[#39ff14]" /><span className="text-[#39ff14]">Copied!</span></> : <>{icon}{label}</>}
+            </button>
+          ))}
+          {[
+            { label: "Images .txt", file: "image-prompts.txt", text: imageText },
+            { label: "Video .txt", file: "video-prompts.txt", text: videoText },
+          ].map(({ label, file, text }) => (
+            <button
+              key={file}
+              onClick={() => downloadFile(text, file)}
+              style={{ borderRadius: 0 }}
+              className="flex items-center justify-center gap-1.5 border border-[#4cc9f0]/25 bg-[#4cc9f0]/5 px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-[#4cc9f0]/70 hover:border-[#4cc9f0] hover:bg-[#4cc9f0]/10 hover:text-[#4cc9f0] hover:shadow-[0_0_12px_rgba(76,201,240,0.2)] transition-all"
+            >
+              <Download className="h-3 w-3" /> {label}
+            </button>
+          ))}
         </div>
       </div>
 
       {/* Navigation */}
       <div className="flex gap-3">
-        <Button variant="outline" onClick={onBack} className="flex-1">
-          <ArrowLeft className="mr-2 h-4 w-4" />
-          Back to Images
-        </Button>
-        <Button
-          variant="ghost"
-          onClick={onReset}
-          className="flex-1 border border-border text-text-muted hover:text-text-primary hover:border-[#e879f9]/30"
+        <button
+          onClick={onBack}
+          style={{ borderRadius: 0 }}
+          className="flex-1 flex items-center justify-center gap-2 border border-[#1c1c2e] bg-transparent py-3 text-xs font-bold uppercase tracking-widest text-[#525870] transition-all hover:border-[#4cc9f0]/30 hover:text-[#4cc9f0]"
         >
-          <RotateCcw className="mr-2 h-4 w-4" />
+          <ArrowLeft className="h-4 w-4" />
+          Back
+        </button>
+        <button
+          onClick={onReset}
+          style={{ borderRadius: 0 }}
+          className="flex-1 flex items-center justify-center gap-2 border border-[#1c1c2e] bg-transparent py-3 text-xs font-bold uppercase tracking-widest text-[#525870] transition-all hover:border-[#ff4444]/30 hover:text-[#ff4444]"
+        >
+          <RotateCcw className="h-4 w-4" />
           Start Over
-        </Button>
+        </button>
       </div>
     </motion.div>
   );

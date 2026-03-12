@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Wand2, Plus, Trash2, ArrowLeft, Sparkles } from "lucide-react";
+import { Wand2, Plus, Trash2, ArrowLeft, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { Scene } from "@/lib/validators";
 import { formatSceneIndex } from "@/lib/utils";
@@ -27,12 +27,12 @@ interface Stage2ScenesProps {
 
 const container = {
   hidden: {},
-  visible: { transition: { staggerChildren: 0.1 } },
+  visible: { transition: { staggerChildren: 0.08 } },
 };
 
 const item = {
   hidden: { opacity: 0, y: 14 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.28, ease: "easeOut" } },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.25, ease: "easeOut" } },
 };
 
 export function Stage2Scenes({
@@ -55,49 +55,53 @@ export function Stage2Scenes({
       transition={{ type: "spring", stiffness: 280, damping: 26 }}
       className="space-y-5"
     >
-      {/* Auto-generated banner */}
-      <div className="flex items-center gap-2 rounded-lg border border-[#e879f9]/15 bg-[#e879f9]/5 px-3 py-2">
-        <Sparkles className="h-3.5 w-3.5 text-[#e879f9] shrink-0" />
-        <p className="text-xs text-text-muted">
-          Scenes arranged from your idea — edit any field, add or remove scenes before generating prompts.
+      {/* Info banner */}
+      <div className="flex items-center gap-3 border border-[#f72585]/20 bg-[#f72585]/5 px-4 py-2.5">
+        <div className="h-1 w-1 bg-[#f72585] shadow-[0_0_6px_#f72585]" />
+        <p className="text-xs font-medium text-[#525870]">
+          Scenes generated from your idea — edit before generating prompts.
         </p>
       </div>
 
       {/* Image size selector */}
       <div className="space-y-2">
-        <label className="text-xs font-semibold uppercase tracking-wider text-text-muted">Image size</label>
+        <label className="text-[10px] font-black uppercase tracking-[0.2em] text-[#525870]">Image Size</label>
         <div className="flex flex-wrap gap-2">
           {RATIOS.map((r) => (
             <button
               key={r.value}
               type="button"
               onClick={() => onSetRatio(r.value)}
-              className={`flex flex-col items-center rounded-lg border px-4 py-2 text-xs font-semibold transition-all ${
+              style={{ borderRadius: 0 }}
+              className={`flex flex-col items-center border px-4 py-2 text-xs font-bold uppercase tracking-wider transition-all ${
                 imageRatio === r.value
-                  ? "border-[#e879f9]/60 bg-gradient-to-br from-[#e879f9]/20 to-[#a855f7]/20 text-[#f0abfc] shadow-[0_0_12px_rgba(232,121,249,0.2)]"
-                  : "border-border bg-surface-raised text-text-muted hover:border-[#e879f9]/30 hover:text-text-primary"
+                  ? "border-[#4cc9f0] bg-[#4cc9f0]/10 text-[#4cc9f0] shadow-[0_0_12px_rgba(76,201,240,0.25)]"
+                  : "border-[#1c1c2e] bg-[#08080f] text-[#525870] hover:border-[#4cc9f0]/30 hover:text-white"
               }`}
             >
-              <span className="font-bold">{r.label}</span>
-              <span className={`text-[10px] ${imageRatio === r.value ? "text-[#f0abfc]/70" : "text-text-muted/60"}`}>{r.hint}</span>
+              <span>{r.label}</span>
+              <span className={`text-[9px] font-semibold ${imageRatio === r.value ? "text-[#4cc9f0]/70" : "text-[#3a3a5c]"}`}>{r.hint}</span>
             </button>
           ))}
         </div>
       </div>
 
-      <motion.div className="space-y-4" variants={container} initial="hidden" animate="visible">
+      <motion.div className="space-y-3" variants={container} initial="hidden" animate="visible">
         {scenes.map((scene) => (
           <motion.div
             key={scene.index}
             variants={item}
-            className="rounded-lg border border-border bg-surface p-5 space-y-3 transition-all hover:border-[#2e1e47] hover:shadow-[0_2px_20px_rgba(168,85,247,0.06)]"
+            className="border border-[#1c1c2e] bg-[#08080f] p-5 space-y-3 transition-all hover:border-[#f72585]/20"
+            style={{ borderRadius: 0 }}
           >
             <div className="flex items-center justify-between">
-              <span className="font-mono text-xs text-text-muted/70">{formatSceneIndex(scene.index)}</span>
+              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.15em] text-[#f72585]/50">
+                {formatSceneIndex(scene.index)}
+              </span>
               {scenes.length > 1 && (
                 <button
                   onClick={() => onRemoveScene(scene.index)}
-                  className="text-text-muted/30 hover:text-error transition-colors"
+                  className="text-[#2a2a3e] hover:text-[#ff4444] transition-colors"
                   aria-label="Remove scene"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
@@ -110,28 +114,31 @@ export function Stage2Scenes({
               value={scene.title}
               onChange={(e) => onUpdateScene(scene.index, { title: e.target.value })}
               placeholder="Scene title"
-              className="w-full rounded border border-transparent bg-transparent px-0 text-base font-bold text-text-primary placeholder:font-normal placeholder:text-text-muted/40 focus:border-border focus:bg-surface-raised focus:px-2 focus:outline-none transition-all"
+              style={{ borderRadius: 0 }}
+              className="w-full border border-transparent bg-transparent px-0 text-base font-black uppercase tracking-tight text-white placeholder:font-normal placeholder:normal-case placeholder:text-[#2a2a3e] focus:border-[#1c1c2e] focus:bg-[#0d0d18] focus:px-2 focus:outline-none transition-all"
             />
 
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-text-muted/70">Visual description</label>
+              <label className="text-[10px] font-black uppercase tracking-[0.15em] text-[#3a3a5c]">Visual Description</label>
               <textarea
                 value={scene.description}
                 onChange={(e) => onUpdateScene(scene.index, { description: e.target.value })}
                 rows={2}
                 placeholder="What the camera sees — drives your image and video prompts"
-                className="w-full resize-none rounded border border-border bg-surface-raised px-3 py-2 text-sm text-text-primary placeholder:text-text-muted/40 focus:border-[#e879f9]/50 focus:outline-none focus:ring-1 focus:ring-[#e879f9]/30"
+                style={{ borderRadius: 0 }}
+                className="w-full resize-none border border-[#1c1c2e] bg-[#0d0d18] px-3 py-2 text-sm text-white placeholder:text-[#2a2a3e] focus:border-[#4cc9f0]/40 focus:outline-none focus:ring-1 focus:ring-[#4cc9f0]/10"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-text-muted/70">Voiceover (optional)</label>
+              <label className="text-[10px] font-black uppercase tracking-[0.15em] text-[#3a3a5c]">Voiceover (optional)</label>
               <textarea
                 value={scene.voiceover}
                 onChange={(e) => onUpdateScene(scene.index, { voiceover: e.target.value })}
                 rows={1}
                 placeholder="What is spoken over this scene…"
-                className="w-full resize-none rounded border border-border bg-surface-raised px-3 py-2 text-sm italic text-text-primary placeholder:not-italic placeholder:text-text-muted/40 focus:border-[#e879f9]/50 focus:outline-none focus:ring-1 focus:ring-[#e879f9]/30"
+                style={{ borderRadius: 0 }}
+                className="w-full resize-none border border-[#1c1c2e] bg-[#0d0d18] px-3 py-2 text-sm italic text-white placeholder:not-italic placeholder:text-[#2a2a3e] focus:border-[#4cc9f0]/40 focus:outline-none focus:ring-1 focus:ring-[#4cc9f0]/10"
               />
             </div>
           </motion.div>
@@ -141,27 +148,36 @@ export function Stage2Scenes({
       {scenes.length < 8 && (
         <button
           onClick={onAddScene}
-          className="flex w-full items-center justify-center gap-2 rounded-lg border border-dashed border-border py-3 text-sm font-semibold text-text-muted transition-all hover:border-[#e879f9]/40 hover:text-[#e879f9]"
+          style={{ borderRadius: 0 }}
+          className="flex w-full items-center justify-center gap-2 border border-dashed border-[#1c1c2e] py-3 text-xs font-bold uppercase tracking-widest text-[#3a3a5c] transition-all hover:border-[#f72585]/30 hover:text-[#f72585]"
         >
-          <Plus className="h-4 w-4" />
-          Add scene
+          <Plus className="h-3.5 w-3.5" />
+          Add Scene
         </button>
       )}
 
       <div className="flex gap-3">
-        <Button variant="outline" onClick={onBack} className="flex-1">
-          <ArrowLeft className="mr-2 h-4 w-4" />
+        <button
+          onClick={onBack}
+          style={{ borderRadius: 0 }}
+          className="flex-1 flex items-center justify-center gap-2 border border-[#1c1c2e] bg-transparent py-3 text-xs font-bold uppercase tracking-widest text-[#525870] transition-all hover:border-[#4cc9f0]/30 hover:text-[#4cc9f0]"
+        >
+          <ArrowLeft className="h-4 w-4" />
           Back
-        </Button>
-        <Button
-          variant="gradient"
+        </button>
+        <button
           onClick={onGenerate}
           disabled={!canGenerate}
-          className="flex-1"
+          style={{
+            borderRadius: 0,
+            boxShadow: canGenerate ? "0 0 24px rgba(247,37,133,0.4)" : undefined,
+          }}
+          className="flex-1 flex items-center justify-center gap-2 border border-[#f72585] bg-[#f72585] py-3 text-xs font-black uppercase tracking-widest text-white transition-all hover:bg-transparent hover:text-[#f72585] disabled:cursor-not-allowed disabled:border-[#1c1c2e] disabled:bg-[#1c1c2e] disabled:text-[#2a2a3e] disabled:shadow-none"
         >
-          <Wand2 className="mr-2 h-4 w-4" />
-          Generate Image Prompts
-        </Button>
+          <Wand2 className="h-4 w-4" />
+          Generate
+          <ArrowRight className="h-4 w-4" />
+        </button>
       </div>
     </motion.div>
   );
